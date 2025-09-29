@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="">
+    <ul id="todo">
+        <li class="item">Buy milk</li>
+        <li class="item">Pay bills</li>
+    </ul>
+    <div id="gallery">
+        <img src="a.jpg">
+        <img src="b.jpg">
+        <img src="c.jpg">
+    </div>
+
+
+    <button id="btn" >Click</button>
+
+    <div class="box"></div>
+
+
+    <div id="extra">
+        <h3>in this section we suppose to add image</h3>
+    </div>
+
+
+    <button id="btn1">Try Events</button>
+    <input type="text" id="myInput" placeholder="Type here...">
+
+
+
+
+    <script>
+        console.log(document.ELEMENT_NODE)
+        console.log(document.getElementsByName("body"))
+        console.log(document.getElementsByName("head"))
+
+
+        const todo = document.getElementById('todo');
+        const first = document.querySelector('.item');
+        const all = document.querySelectorAll('.item');
+        all.forEach(li => console.log(li.textContent));
+        /*
+        Exercise 2.1: Given a page with many .card elements, write code to select the third .card and change its border.
+
+        Solution hint: document.querySelectorAll('.card')[2].style.border = '2px solid #333'
+*/
+
+    const gallery = document.getElementById('gallery');
+    console.log(gallery.children.length); // 3
+    const second = gallery.children[1];
+    console.log(second.previousElementSibling); // first img
+
+    const btn = document.getElementById('btn');
+    console.log(btn)
+    btn.setAttribute('aria-pressed', 'true');
+    btn.textContent = 'Clicked';
+
+
+    const box = document.querySelector('.box');
+    box.style.width = '200px';
+    box.style.height = "200px";
+    box.style.setProperty('background-color', '#f2f2f2');
+
+
+    const img = document.createElement("img");
+      img.src = "../Screenshot from 2025-09-23 09-52-51.png";
+      img.alt = "New Image";
+      const extra = document.getElementById("extra");
+      extra.innerHTML = ""; // clear previous content
+      extra.appendChild(img);
+
+
+      /*
+      click → when user clicks
+
+dblclick → double-click
+
+mouseover → when mouse enters an element
+
+mouseout → when mouse leaves an element
+
+mousemove → when mouse moves inside element
+
+mousedown → when mouse button is pressed down
+
+mouseup → when mouse button is released
+
+contextmenu → right-click
+*/
+
+
+/*
+
+keydown → key is pressed down
+
+keyup → key is released
+
+keypress → (deprecated, use keydown/keyup)
+*/
+
+
+/*
+input → when input value changes
+
+change → when input loses focus after change
+
+focus → when input gets focus
+
+blur → when input loses focus
+
+submit → when a form is submitted
+
+reset → when form is reset
+*/
+
+/*
+
+load → when page is fully loaded
+
+DOMContentLoaded → when HTML is fully loaded (before images, CSS, etc.)
+
+resize → when window is resized
+
+scroll → when user scrolls
+
+*/
+
+
+const btn1 = document.getElementById("btn1");
+  const input = document.getElementById("myInput");
+
+  // Mouse event
+  btn1.addEventListener("click", () => {
+    alert("Button clicked!");
+  });
+
+  // Keyboard event
+  input.addEventListener("keydown", (e) => {
+    console.log("Key pressed:", e.key);
+  });
+
+  // Form/input event
+  input.addEventListener("input", () => {
+    console.log("Current value:", input.value);
+  });
+
+  // Window event
+  window.addEventListener("resize", () => {
+    console.log("Window resized to:", window.innerWidth, "x", window.innerHeight);
+  });
+    </script>
+</body>
+</html>

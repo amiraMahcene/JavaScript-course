@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>APIs Course - Fetch Explained with Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.7;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+    .example, .exercise, .note, .explanation {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+      background: #fff;
+    }
+    .example { border-left: 6px solid #2980b9; }
+    .exercise { border-left: 6px solid #27ae60; }
+    .note { border-left: 6px solid #f39c12; }
+    .explanation { border-left: 6px solid #8e44ad; }
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    code {
+      font-family: Consolas, monospace;
+    }
+    .teacher-tip {
+      font-style: italic;
+      color: #7f8c8d;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 Understanding APIs and the <code>fetch()</code> Method</h1>
+
+  <h2>1. What is <code>fetch()</code>?</h2>
+  <div class="explanation">
+    <p><code>fetch()</code> is a JavaScript function used to ask for data from a web API. It works like sending a request to a server and waiting for the server to reply.</p>
+    <p>The process has 3 main steps:</p>
+    <ol>
+      <li><strong>Request:</strong> You (the browser) ask the server for data.</li>
+      <li><strong>Response:</strong> The server sends back the data.</li>
+      <li><strong>Use the Data:</strong> You decide what to do with the data (show it on the page, save it, etc.).</li>
+    </ol>
+  </div>
+
+  <h2>2. The Syntax of <code>fetch()</code></h2>
+  <div class="example">
+    <pre><code>fetch(url)
+  .then(response => response.json())
+  .then(data => {
+    // use the data here
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });</code></pre>
+  </div>
+  <div class="explanation">
+    <p>Explanation of each part:</p>
+    <ul>
+      <li><code>fetch(url)</code>: Starts a request to the API.</li>
+      <li><code>.then(response => response.json())</code>: The server reply comes back; we turn it into JSON (a format that looks like objects).</li>
+      <li><code>.then(data => { ... })</code>: We use the data (e.g., show it on the page).</li>
+      <li><code>.catch(error => ...)</code>: If something goes wrong, we handle the error.</li>
+    </ul>
+  </div>
+
+  <h2>3. Example: Getting a Post</h2>
+  <div class="example">
+    <pre><code>fetch('https://jsonplaceholder.typicode.com/posts/1')
+  .then(response => response.json())
+  .then(data => {
+    console.log("Title:", data.title);
+    console.log("Body:", data.body);
+  });</code></pre>
+  </div>
+  <div class="explanation">
+    <p>This will print something like:</p>
+    <pre><code>Title: sunt aut facere repellat provident occaecati...
+Body: quia et suscipit... </code></pre>
+  </div>
+
+  <div class="exercise">
+    <h3>Practice 1</h3>
+    <p>Use <code>fetch()</code> to get user information from <code>https://jsonplaceholder.typicode.com/users/2</code>. Print the <code>name</code> and <code>phone</code> in the console.</p>
+  </div>
+
+  <h2>4. Example: Showing Data on a Web Page</h2>
+  <div class="example">
+    <pre><code>&lt;div id="post"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+fetch('https://jsonplaceholder.typicode.com/posts/1')
+  .then(response =&gt; response.json())
+  .then(data =&gt; {
+    document.getElementById('post').innerHTML =
+      "&lt;h3&gt;" + data.title + "&lt;/h3&gt;" +
+      "&lt;p&gt;" + data.body + "&lt;/p&gt;";
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+  <div class="explanation">
+    <p>Here we are not only printing data in the console, but also displaying it directly on the page inside a <code>div</code> element.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>Practice 2</h3>
+    <p>Show the name and email of user <code>id=1</code> inside a <code>&lt;div&gt;</code> on your page.</p>
+  </div>
+
+  <h2>5. Example: Handling Errors</h2>
+  <div class="example">
+    <pre><code>fetch('https://wrong-url.com/data')
+  .then(response =&gt; response.json())
+  .then(data =&gt; console.log(data))
+  .catch(error =&gt; {
+    console.error("Something went wrong!", error);
+  });</code></pre>
+  </div>
+  <div class="explanation">
+    <p>If the link is wrong or the internet is off, the <code>catch</code> block will run and show an error message.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>Practice 3</h3>
+    <p>Try fetching from a wrong URL and make sure your code shows an error message in the console.</p>
+  </div>
+
+  <h2>6. Mini Project: Joke Generator 🎉</h2>
+  <div class="example">
+    <pre><code>&lt;button onclick="getJoke()"&gt;Get a Joke&lt;/button&gt;
+&lt;div id="joke"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function getJoke() {
+  fetch('https://official-joke-api.appspot.com/random_joke')
+    .then(response =&gt; response.json())
+    .then(data =&gt; {
+      document.getElementById('joke').innerHTML =
+        data.setup + " &lt;br&gt; &lt;strong&gt;" + data.punchline + "&lt;/strong&gt;";
+    })
+    .catch(error =&gt; {
+      document.getElementById('joke').innerHTML = "Error loading joke!";
+    });
+}
+&lt;/script&gt;</code></pre>
+  </div>
+  <div class="explanation">
+    <p>Now every time the button is clicked, a new joke is fetched and shown on the page.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>Practice 4 (Challenge)</h3>
+    <p>Create a small app where users can click a button to get random dog images using this API: <code>https://dog.ceo/api/breeds/image/random</code>.</p>
+  </div>
+
+  <footer>
+    <p><em>Prepared by Amira Mahcene</em></p>
+    <p><em>“Learning APIs is like unlocking doors to the web’s hidden treasures.”</em></p>
+  </footer>
+</body>
+</html>

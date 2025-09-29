@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TP: Fetch API – Random Quote Generator</title>
+  <style>
+    body {
+      font-family: "Georgia", serif;
+      line-height: 1.7;
+      margin: 50px;
+      background: #fff;
+      color: #111;
+    }
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #444;
+      padding-bottom: 10px;
+    }
+    h2 {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+      border-left: 5px solid #444;
+      padding-left: 10px;
+    }
+    h3 {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #444;
+    }
+    p, ul, ol {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+    }
+    pre {
+      background: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    .example, .exercise {
+      border: 1px solid #999;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .exercise {
+      background: #fdfdfd;
+    }
+    .quote-block {
+      margin-top: 40px;
+      padding: 20px;
+      border-left: 5px solid #444;
+      background: #f9f9f9;
+      font-style: italic;
+      font-size: 17px;
+      color: #333;
+    }
+    .quote-block span {
+      display: block;
+      margin-top: 10px;
+      text-align: right;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-style: italic;
+      color: #555;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TP: Fetch API – Random Quote Generator</h1>
+
+  <h2>Objective</h2>
+  <p>
+    Learn how to use the <code>fetch</code> method in JavaScript to:
+  </p>
+  <ul>
+    <li>Send a request to an external API.</li>
+    <li>Receive JSON data.</li>
+    <li>Extract properties from the JSON object.</li>
+    <li>Display the result in HTML.</li>
+  </ul>
+
+  <h2>Explanation</h2>
+  <p>
+    <strong>1. What is <code>fetch</code>?</strong><br>
+    <code>fetch(url)</code> is a JavaScript function that sends a request to a URL.
+    It returns a <strong>Promise</strong>, which means we use <code>.then()</code> to handle the response.
+  </p>
+
+  <p>
+    <strong>2. The API we’ll use:</strong><br>
+    <code>https://api.quotable.io/random</code>
+  </p>
+
+  <p>
+    Example of API response:
+  </p>
+  <pre>{
+  "content": "The best way to predict the future is to invent it.",
+  "author": "Alan Kay"
+}</pre>
+
+  <p>
+    <strong>3. Properties we will use:</strong><br>
+    <code>data.content</code> → The quote itself.<br>
+    <code>data.author</code> → The person who said the quote.
+  </p>
+
+  <h2>Example Code</h2>
+  <div class="example">
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Random Quote Generator&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Random Quote Generator&lt;/h1&gt;
+  &lt;button id="btn"&gt;Get a Quote&lt;/button&gt;
+  &lt;p id="quote"&gt;&lt;/p&gt;
+  &lt;p id="author"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    let btn = document.getElementById("btn");
+    let quote = document.getElementById("quote");
+    let author = document.getElementById("author");
+
+    btn.addEventListener("click", () =&gt; {
+      fetch("https://api.quotable.io/random")
+        .then(response =&gt; response.json())
+        .then(data =&gt; {
+          quote.innerHTML = '"' + data.content + '"';
+          author.innerHTML = "- " + data.author;
+        })
+        .catch(error =&gt; {
+          quote.innerHTML = "Oops! Could not load quote.";
+          console.log(error);
+        });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  </div>
+
+  <h2>Step by Step Process</h2>
+  <ol>
+    <li>User clicks the button.</li>
+    <li><code>fetch()</code> sends a request to the API.</li>
+    <li>The response comes back in JSON format.</li>
+    <li>We read the properties: <code>data.content</code> (quote), <code>data.author</code> (author).</li>
+    <li>They are displayed in the web page.</li>
+  </ol>
+
+  <h2>Exercises</h2>
+
+  <div class="exercise">
+    <h3>1. Basic</h3>
+    <ul>
+      <li>Change the button text to <code>"New Inspiration"</code>.</li>
+      <li>Change the <code>&lt;h1&gt;</code> title to <code>"Motivation of the Day"</code>.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Intermediate</h3>
+    <ul>
+      <li>Add CSS to style the quote (make it big, italic, and centered).</li>
+      <li>Add a border or background color to make it more attractive.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Advanced</h3>
+    <ul>
+      <li>Show 5 random quotes one below the other instead of just one.</li>
+      <li>Add a "Loading..." message while waiting for the API response.</li>
+      <li>Add a second button <code>"Clear Quotes"</code> that removes all displayed quotes.</li>
+    </ul>
+  </div>
+
+  <div class="quote-block">
+    “Education is not the learning of facts, but the training of the mind to think.”  
+    <span>— Albert Einstein</span>
+  </div>
+
+  <footer>
+    TP prepared by <strong>Amira Mahcene</strong>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img id="mainImage" src="https://via.placeholder.com/300" alt="Grande image">
+<br>
+<img src="../Screenshot from 2025-08-20 08-59-49.png" onclick="changeImage(this.src)">
+<img src="../Screenshot from 2025-09-02 12-22-34.png" onclick="changeImage(this.src)">
+<img src="../Screenshot from 2025-09-02 12-23-02.png" onclick="changeImage(this.src)">
+
+<script>
+  function changeImage(src) {
+    document.getElementById("mainImage").src = src;
+  }
+</script>
+
+</body>
+</html>

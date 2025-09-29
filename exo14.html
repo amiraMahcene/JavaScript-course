@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="dragMe" draggable="true" ondragstart="startDrag(event)" style="width:100px;height:100px;background:red;"></div>
+<div id="dropZone" ondrop="drop(event)" ondragover="allowDrop(event)" 
+     style="width:200px;height:200px;border:2px dashed black;margin-top:20px;"></div>
+
+<script>
+  function allowDrop(ev) {
+    ev.preventDefault();
+  }
+
+  function startDrag(ev) {
+    ev.dataTransfer.setData("text", ev.target.id);
+  }
+
+  function drop(ev) {
+    ev.preventDefault();
+    const data = ev.dataTransfer.getData("text");
+    ev.target.appendChild(document.getElementById(data));
+  }
+</script>
+
+</body>
+</html>

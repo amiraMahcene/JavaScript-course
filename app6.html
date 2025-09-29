@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+
+    <h1 id="h1">hello this is the satrt of DOM course</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellat omnis nobis nihil recusandae, ea necessitatibus commodi unde aliquam quisquam ullam error voluptate non dignissimos ipsum hic repellendus! Earum, maxime ratione.</p>
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempora nobis neque inventore voluptates eligendi debitis facilis dicta alias dolorem, possimus modi! Laudantium sunt voluptate modi necessitatibus voluptatibus officia qui quas!</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas nobis quaerat at enim ipsam necessitatibus vel quae architecto maiores omnis. Nobis fugiat accusantium blanditiis nesciunt, quos optio repellendus rerum animi!</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis, excepturi iure! Similique maiores ratione et doloremque modi molestias sequi accusamus deleniti veritatis, nisi quae perspiciatis animi nesciunt odio tenetur rerum.</p>
+
+    <button id="btn"> Click</button>
+    <div>
+        hello
+    </div>
+
+    <ul id="list"></ul>
+
+
+
+    <script>
+        let heading = document.getElementById("h1") // get the element that has the id h1
+        console.log(heading)
+        heading.textContent = "hello from javaScript"
+
+        let p = document.getElementsByName("p")
+        console.log(p)
+
+        let btn= document.getElementsByClassName("btn")
+        console.log(btn)
+
+      let div = document.querySelector("div")
+      console.log(div)
+
+
+      heading.textContent = " hello world "
+      heading.innerText  = "hello agaiin"
+
+        heading.innerHTML = "hello this is the last time"
+    
+    
+        div.style.width = "200px"
+        div.style.height = "200px"
+        div.style.backgroundColor = "red"
+        div.style.display ="flex"
+        div.style.justifyContent = "center"
+        div.style.color="white"
+        div.textContent = "Item 01"
+
+
+
+        let liste = document.getElementById("list")
+        console.log(liste)
+        let item01 = document.createElement("li")
+        item01.textContent = "item 01"
+        liste.appendChild(item01)
+
+
+
+
+        liste.remove(item01)
+
+        let button = document.getElementById("btn")
+        button.addEventListener("click", function()
+    {
+        let spana = document.createElement("span")
+      
+        span.textContent = "this is a new element "
+        console.log(span)
+        let body = document.getElementById("body")
+        body.appendChild(span)
+
+    })
+   
+
+    </script>
+    
+</body>
+</html>

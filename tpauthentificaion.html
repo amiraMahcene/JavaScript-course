@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TP: Authentication with JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #222;
+    }
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 2px solid #444;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-top: 0;
+      text-align: left;
+      font-size: 20px;
+      color: #111;
+    }
+    ul {
+      margin: 10px 0 10px 20px;
+    }
+    .code-block {
+      background: #f4f4f4;
+      border-left: 4px solid #444;
+      padding: 10px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .space {
+      height: 100px;
+      border-bottom: 1px dashed #aaa;
+      margin-top: 15px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TP: Authentication with JavaScript 
+       
+  </h1>
+
+
+  <div class="section">
+    <h2>🎯 Objective</h2>
+    <p>
+      In this TP, you will build a simple login form using HTML, CSS, and JavaScript.
+      The form should ask for a username and password. JavaScript will check if the
+      input matches predefined values.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>📌 Instructions</h2>
+    <ul>
+      <li>Create a login form with two fields: <b>username</b> and <b>password</b>.</li>
+      <li>Add a submit button.</li>
+      <li>When the user clicks submit:
+        <ul>
+          <li>If the username and password are correct → show a success message.</li>
+          <li>If not → show an error message.</li>
+        </ul>
+      </li>
+      <li>Use JavaScript to control the logic (no backend).</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>✅ Example Solution (simplified)</h2>
+    <div class="code-block">
+&lt;script&gt;
+  const correctUser = "Amira";
+  const correctPass = "12345";
+
+  const form = document.getElementById("loginForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === correctUser &amp;&amp; pass === correctPass) {
+      message.textContent = "Welcome, " + user + "!";
+      message.style.color = "green";
+    } else {
+      message.textContent = "Invalid username or password.";
+      message.style.color = "red";
+    }
+  });
+&lt;/script&gt;
+    </div>
+  </div>
+
+
+
+  <footer>
+    Prepared by <b>Amira Mahcene</b> 🌸  
+    <br>“Learning by building is the best way to master coding.”
+  </footer>
+
+</body>
+</html>

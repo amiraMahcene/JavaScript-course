@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="toggleAccordion()">Afficher/Masquer</button>
+<div id="accordionContent" style="display: none;">
+  <p>Contenu de l’accordéon.</p>
+</div>
+
+<script>
+  function toggleAccordion() {
+    const content = document.getElementById("accordionContent");
+    content.style.display = (content.style.display === "none") ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>

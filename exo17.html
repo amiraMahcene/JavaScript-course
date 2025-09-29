@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculatrice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f2f2;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 300px;
+      padding: 20px;
+    }
+
+    .display {
+      height: 60px;
+      font-size: 28px;
+      background: #222;
+      color: #fff;
+      padding: 10px;
+      text-align: right;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      background: #e0e0e0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #d0d0d0;
+    }
+
+    .operator {
+      background-color: #f9a825;
+      color: white;
+    }
+
+    .operator:hover {
+      background-color: #f57f17;
+    }
+
+    .equal {
+      background-color: #03a9f4;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .equal:hover {
+      background-color: #0288d1;
+    }
+
+    .clear {
+      background-color: #ef5350;
+      color: white;
+    }
+
+    .clear:hover {
+      background-color: #d32f2f;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="deleteLast()">⌫</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('*')" class="operator">×</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('-')" class="operator">−</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('+')" class="operator">+</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="calculate()" class="equal">=</button>
+
+      <button onclick="append('0')" class="zero">0</button>
+      <button onclick="append('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+      if (display.textContent === "0" && value !== ".") {
+        display.textContent = value;
+      } else {
+        display.textContent += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.textContent = "0";
+    }
+
+    function deleteLast() {
+      if (display.textContent.length === 1) {
+        display.textContent = "0";
+      } else {
+        display.textContent = display.textContent.slice(0, -1);
+      }
+    }
+
+    function calculate() {
+      try {
+        const result = eval(display.textContent.replace(/×/g, "*").replace(/÷/g, "/"));
+        display.textContent = result;
+      } catch {
+        display.textContent = "Erreur";
+      }
+    }
+  </script>
+
+</body>
+</html>

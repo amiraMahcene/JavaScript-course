@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="getJoke()">Get a Joke</button>
+    <div id="joke"></div>
+
+<script>
+function getJoke() {
+  fetch('https://official-joke-api.appspot.com/random_joke')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('joke').innerHTML =
+        data.setup + " <br> <strong>" + data.punchline + "</strong>";
+    })
+    .catch(error => {
+      document.getElementById('joke').innerHTML = "Error loading joke!";
+    });
+}
+</script>
+    
+</body>
+</html>

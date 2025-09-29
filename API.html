@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>APIs Course - Interactive Lesson</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+    .example, .exercise, .note {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+      background: #fff;
+    }
+    .example { border-left: 6px solid #2980b9; }
+    .exercise { border-left: 6px solid #27ae60; }
+    .note { border-left: 6px solid #f39c12; }
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    code {
+      font-family: Consolas, monospace;
+    }
+    .teacher-tip {
+      font-style: italic;
+      color: #7f8c8d;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 APIs (Application Programming Interfaces)</h1>
+  <p>APIs are tools that let two software applications communicate with each other. In web development, APIs often let us access data or services from external sources.</p>
+
+  <h2>1. What is an API?</h2>
+  <p>An API defines rules for how two programs interact. Think of it like a <strong>waiter</strong> in a restaurant: you (the client) ask for food, the waiter (the API) delivers your request to the kitchen (the server) and brings back the food.</p>
+
+  <div class="note">
+    <strong>Teacher Note:</strong> Use the restaurant analogy to check understanding. Ask students: "What role does the server play? What role does the waiter play?"
+  </div>
+
+  <h2>2. Types of APIs</h2>
+  <ul>
+    <li><strong>Web APIs:</strong> Allow communication over the internet (e.g., weather data, maps).</li>
+    <li><strong>Library APIs:</strong> Functions exposed by a library (e.g., Python’s math library).</li>
+    <li><strong>Operating System APIs:</strong> Interfaces to interact with OS services.</li>
+  </ul>
+
+  <h2>3. Example: Fetching Data from a Web API</h2>
+  <div class="example">
+    <p>Using <code>fetch()</code> in JavaScript to get data from a placeholder API:</p>
+    <pre><code>fetch('https://jsonplaceholder.typicode.com/posts/1')
+  .then(response => response.json())
+  .then(data => console.log(data));</code></pre>
+    <p>This will return a post object with <code>title</code> and <code>body</code>.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 1</h3>
+    <p>Use the <code>fetch()</code> method to get user information from <code>https://jsonplaceholder.typicode.com/users/1</code>. Display the name and email in the console.</p>
+    <div class="teacher-tip">✔ Teacher Tip: Walk around and help students who get stuck with promises or JSON parsing.</div>
+  </div>
+
+  <h2>4. API in Everyday Life</h2>
+  <div class="example">
+    <p>When you use Google Maps on a website, that site is using the <strong>Google Maps API</strong> to display the map and location data.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 (Discussion)</h3>
+    <p>Ask students to give real-life examples where they think APIs are used (e.g., weather app, online payments, logging in with Google).</p>
+  </div>
+
+  <h2>5. Mini-Project</h2>
+  <div class="exercise">
+    <h3>Build a Joke Generator 🎉</h3>
+    <p>Fetch a random joke from <code>https://official-joke-api.appspot.com/random_joke</code> and display it on the page.</p>
+    <p><strong>Challenge:</strong> Add a button so the student can fetch a new joke each time they click it.</p>
+    <div class="teacher-tip">✔ Teacher Tip: Encourage creativity. Some students might style their joke box or add animations.</div>
+  </div>
+
+  <footer>
+    <p><em>Prepared by Amira Mahcene</em></p>
+    <p><em>“Learning APIs is like unlocking doors to the web’s hidden treasures.”</em></p>
+  </footer>
+</body>
+</html>

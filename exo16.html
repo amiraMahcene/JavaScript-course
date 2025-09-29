@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Progression</title>
+  <style>
+    #progress {
+      width: 100%;
+      background-color: #eee;
+    }
+    #bar {
+      width: 0%;
+      height: 30px;
+      background-color: green;
+      text-align: center;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>📈 Progression</h2>
+  <div id="progress">
+    <div id="bar">0%</div>
+  </div>
+  <br>
+  <button onclick="increaseProgress()">+10%</button>
+
+  <script>
+    let progress = 0;
+
+    function increaseProgress() {
+      if (progress < 100) {
+        progress += 10;
+        const bar = document.getElementById("bar");
+        bar.style.width = progress + "%";
+        bar.textContent = progress + "%";
+      }
+    }
+  </script>
+</body>
+</html>

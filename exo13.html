@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img id="slide" src="../Screenshot from 2025-09-02 12-22-15.png" alt="Diapo">
+    
+<br>
+<button onclick="changeSlide(-1)">⬅️ Précédent</button>
+<button onclick="changeSlide(1)">➡️ Suivant</button>
+
+<script>
+ const images = [
+  "../Screenshot from 2025-09-23 09-52-51.png",
+  "../Screenshot from 2025-09-02 12-22-34.png",
+  "../Screenshot from 2025-09-02 12-22-34.png"
+];
+let index = 0;
+
+function changeSlide(step) {
+  index += step;
+
+  
+  if (index >= images.length) {
+    index = 0;
+  }
+
+  // Handle underflow
+  if (index < 0) {
+    index = images.length - 1;
+  }
+
+  document.getElementById("slide").src = images[index];
+}
+
+</script>
+
+    
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz</title>
+</head>
+<body>
+  <h2>🧠 Quiz</h2>
+  <div id="quiz"></div>
+  <p id="score"></p>
+
+  <script>
+    const questions = [
+      {
+        question: "Quelle est la capitale de la France ?",
+        options: ["Paris", "Lyon", "Marseille"],
+        answer: 0
+      },
+      {
+        question: "Combien font 2 + 2 ?",
+        options: ["3", "4", "5"],
+        answer: 1
+      },
+      {
+        question: "Quelle est la couleur du ciel ?",
+        options: ["Rouge", "Bleu", "Vert"],
+        answer: 1
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = questions[current];
+      let html = `<p>${q.question}</p>`;
+      q.options.forEach((opt, i) => {
+        html += `<button onclick="checkAnswer(${i})">${opt}</button><br>`;
+      });
+      document.getElementById("quiz").innerHTML = html;
+    }
+
+    function checkAnswer(i) {
+      if (i === questions[current].answer) {
+        score++;
+      }
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("quiz").innerHTML = "🎉 Quiz terminé !";
+        document.getElementById("score").textContent = `Votre score : ${score}/${questions.length}`;
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>

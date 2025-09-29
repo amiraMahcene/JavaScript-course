@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Functionalities Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    .demo-box {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: lightgray;
+      border: 2px solid #333;
+      border-radius: 10px;
+      transition: all 0.4s ease;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      background: #0077cc;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    img {
+      width: 150px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin: 5px;
+      padding: 5px 10px;
+      background: #eee;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM Manipulation Playground</h1>
+
+  <div class="demo-box" id="box">Hello DOM!</div>
+
+  <button onclick="changeText()">Change Text</button>
+  <button onclick="changeStyle()">Change Style</button>
+  <button onclick="addElement()">Add Element</button>
+  <button onclick="removeElement()">Remove Element</button>
+  <button onclick="changeImage()">Change Image</button>
+
+  <div id="extra"></div>
+
+  <h2>Dynamic List</h2>
+  <button onclick="addListItem()">Add List Item</button>
+  <button onclick="removeListItem()">Remove Last Item</button>
+  <ul id="myList">
+    <li>Item 1</li>
+  </ul>
+
+  <script>
+    function changeText() {
+      const box = document.getElementById("box");
+      box.textContent = "The text has been changed!";
+    }
+
+    function changeStyle() {
+      const box = document.getElementById("box");
+      box.style.backgroundColor = "lightgreen";
+      box.style.color = "white";
+      box.style.transform = "rotate(5deg) scale(1.1)";
+    }
+
+    function addElement() {
+      const newPara = document.createElement("p");
+      newPara.textContent = "This paragraph was added with DOM!";
+      document.getElementById("extra").appendChild(newPara);
+    }
+
+    function removeElement() {
+      const extra = document.getElementById("extra");
+      if (extra.lastChild) {
+        extra.removeChild(extra.lastChild);
+      }
+    }
+
+    function changeImage() {
+      const img = document.createElement("img");
+      img.src = "../Screenshot from 2025-09-23 09-52-51.png";
+      img.alt = "New Image";
+      const extra = document.getElementById("extra");
+      extra.innerHTML = ""; // clear previous content
+      extra.appendChild(img);
+    }
+
+    function addListItem() {
+      const list = document.getElementById("myList");
+      const newItem = document.createElement("li");
+      newItem.textContent = "New Item " + (list.children.length + 1);
+      list.appendChild(newItem);
+    }
+
+    function removeListItem() {
+      const list = document.getElementById("myList");
+      if (list.lastChild) {
+        list.removeChild(list.lastChild);
+      }
+    }
+  </script>
+</body>
+</html>

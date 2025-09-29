@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM & To-Do List TP - Course Sheet</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+      color: #222;
+      background: #fff;
+    }
+    h1, h2, h3 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 28px;
+      text-align: center;
+      color: #2c3e50;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 5px;
+    }
+    h2 {
+      font-size: 22px;
+      color: #3498db;
+      border-left: 5px solid #3498db;
+      padding-left: 10px;
+    }
+    h3 {
+      font-size: 18px;
+      color: #16a085;
+    }
+    p {
+      margin: 10px 0;
+    }
+    ul {
+      margin: 8px 0 8px 20px;
+    }
+    code, pre {
+      background: #f0f8ff;
+      border-left: 4px solid #3498db;
+      padding: 10px;
+      display: block;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      margin: 12px 0;
+      white-space: pre-wrap;
+      border-radius: 4px;
+    }
+    .exercise {
+      border: 2px dashed #16a085;
+      padding: 15px;
+      margin: 20px 0;
+      background: #ecfdf5;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-style: italic;
+      font-size: 14px;
+      color: #555;
+    }
+    .author {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .quote {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #8e44ad;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM Course & To-Do List TP</h1>
+
+  <h2>1. Introduction to the DOM</h2>
+  <p>The <strong>DOM (Document Object Model)</strong> is the interface between HTML, CSS, and JavaScript. It allows us to manipulate the structure, style, and content of a webpage dynamically.</p>
+
+  <h3>Example</h3>
+  <p>HTML:</p>
+  <pre><code>&lt;h1 id="title"&gt;Hello World&lt;/h1&gt;</code></pre>
+  <p>JavaScript:</p>
+  <pre><code>document.getElementById("title").style.color = "blue";</code></pre>
+
+  <h2>2. Useful DOM Methods</h2>
+  <ul>
+    <li><code>getElementById()</code>, <code>querySelector()</code>, <code>querySelectorAll()</code></li>
+    <li><code>createElement()</code>, <code>appendChild()</code>, <code>removeChild()</code></li>
+    <li><code>innerHTML</code>, <code>textContent</code></li>
+    <li><code>setAttribute()</code>, <code>getAttribute()</code></li>
+  </ul>
+
+  <h2>3. Event Listeners</h2>
+  <p>We use <code>addEventListener()</code> to react to events:</p>
+  <pre><code>element.addEventListener("click", function() {
+  alert("Element clicked!");
+});</code></pre>
+
+  <h3>Common Events</h3>
+  <ul>
+    <li>Mouse: <code>click</code>, <code>dblclick</code>, <code>mouseover</code></li>
+    <li>Keyboard: <code>keydown</code>, <code>keyup</code></li>
+    <li>Form: <code>input</code>, <code>change</code>, <code>submit</code></li>
+    <li>Window: <code>scroll</code>, <code>resize</code>, <code>load</code></li>
+  </ul>
+
+  <h2>4. TP: To-Do List</h2>
+  <p>We will build a simple <strong>To-Do List</strong> using HTML, CSS, and JavaScript.</p>
+
+  <div class="exercise">
+    <h3>HTML</h3>
+    <pre><code>&lt;h1&gt;To-Do List&lt;/h1&gt;
+&lt;input type="text" id="taskInput" placeholder="Add a task"&gt;
+&lt;button id="addBtn"&gt;Add&lt;/button&gt;
+&lt;ul id="taskList"&gt;&lt;/ul&gt;</code></pre>
+
+    <h3>CSS</h3>
+    <pre><code>ul {
+  list-style-type: none;
+  padding: 0;
+}
+li {
+  margin: 5px 0;
+  padding: 6px;
+  border: 1px solid #aaa;
+}</code></pre>
+
+    <h3>JavaScript</h3>
+    <pre><code>const input = document.getElementById("taskInput");
+const button = document.getElementById("addBtn");
+const list = document.getElementById("taskList");
+
+button.addEventListener("click", () =&gt; {
+  if (input.value.trim() !== "") {
+    const li = document.createElement("li");
+    li.textContent = input.value;
+    list.appendChild(li);
+    input.value = "";
+
+    // Remove task on click
+    li.addEventListener("click", () =&gt; {
+      li.remove();
+    });
+  }
+});</code></pre>
+  </div>
+
+  <h2>5. Exercises</h2>
+  <ol>
+    <li>Add a "Delete" button next to each task.</li>
+    <li>Allow pressing "Enter" to add a task.</li>
+    <li>Mark tasks as completed (toggle strike-through).</li>
+    <li>Save tasks in local storage.</li>
+  </ol>
+
+  <footer>
+    Prepared by <span class="author">Amira Mahcene</span><br>
+    <div class="quote">“The future belongs to those who learn, code, and create.”</div>
+  </footer>
+</body>
+</html>
